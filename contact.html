@@ -10,10 +10,26 @@
         crossorigin>
     <link rel="preload" href="assets/fonts/SchibstedGrotesk-VariableFont_wght.woff2" as="font" type="font/woff2"
         crossorigin>
+    <meta name="theme-color" content="#0E1620">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://colorpanther.com/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Color Panther">
+    <meta property="og:title" content="Contact | Color Panther">
+    <meta property="og:description" content="Book a call or send us a message. We’ll go through your SKUs, pricing and terms.">
+    <meta property="og:url" content="https://colorpanther.com/contact.html">
+    <meta property="og:image" content="https://colorpanther.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="assets/styles/style.css">
     <script>
-        document.documentElement.classList.add("js");
-        try { if (localStorage.getItem("cp-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark") } catch (e) { }
+        (function () {
+            var h = document.documentElement; h.classList.add("js");
+            try {
+                if (localStorage.getItem("cp-theme") === "dark") h.setAttribute("data-theme", "dark");
+                if (sessionStorage.getItem("cp-go")) { sessionStorage.removeItem("cp-go"); h.classList.add("cp-in", "nopre"); setTimeout(function () { h.classList.remove("cp-in") }, 2500) }
+                if (sessionStorage.getItem("cp-seen")) h.classList.add("nopre");
+            } catch (e) { }
+        })();
     </script>
 </head>
 
@@ -41,8 +57,7 @@
             <button class="btn menu" id="mb" type="button" aria-expanded="false" aria-controls="mp">Menu</button>
         </div>
         <div class="mp" id="mp"><a href="index.html#services">Services</a><a href="index.html#process">How it
-                works</a><a href="partnerships.html">For brands</a><a href="about.html">About</a><a
-                href="index.html#terms">Terms</a><a href="index.html#faq">FAQ</a><a href="#book">Book a call</a></div>
+                works</a><a href="partnerships.html">For brands</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a><a href="#book">Book a call</a></div>
     </header>
 
     <main>
@@ -51,13 +66,12 @@
                 <video class="hero__video" muted loop playsinline preload="none"
                     poster="assets/media/images/poster.webp" aria-hidden="true" tabindex="-1">
                     <source data-src="assets/media/videos/Bg-Vid-25Fps.webm" type="video/webm">
-                    <!-- <source data-src="assets/media/videos/bg-vid-25fps.mp4" type="video/mp4"> -->
+                    <source data-src="assets/media/videos/bg-vid-25fps.mp4" type="video/mp4">
                 </video>
                 <div class="hero__shade"></div>
                 <p class="lab rv"><a href="index.html">Home</a><span>/</span><span>Contact</span></p>
                 <h1 data-split>Let’s talk.</h1>
-                <p class="lead rv" style="--d:.2s">Pick a time that works or send us a message. We’ll go through your
-                    SKUs, pricing and what a partnership could look like.</p>
+                <p class="lead rv" style="--d:.2s">Pick a time that works or send a message. We’ll go through your SKUs, pricing and what a partnership could look like.</p>
             </div>
         </section>
 
@@ -96,9 +110,8 @@
                         <p class="tags"><span>30 min</span><span>No setup fee</span></p>
                         <div class="cal" id="cal">
                             <div class="calendly-inline-widget" id="calendly-mount" aria-label="Booking calendar"></div>
-                            <div class="cal-ph"><b>Calendly booking calendar</b><span>Set <code>calendly</code> in the
-                                    <code>window.CP</code> block at the bottom of this file and the calendar replaces
-                                    this box.</span></div>
+                            <!-- Set calendly in the window.CP block at the bottom of this file and the calendar replaces this notice. -->
+                            <div class="cal-ph"><b>Booking calendar coming soon</b><span>In the meantime, email <a class="ul" href="mailto:sales@colorpanther.com">sales@colorpanther.com</a> or send us a message.</span></div>
                         </div>
                     </div>
 
@@ -140,8 +153,7 @@
                             <button class="btn btn--solid send" id="send" type="submit">Send message <span
                                     aria-hidden="true">→</span></button>
                             <div class="stat" id="stat" role="status" aria-live="polite"></div>
-                            <p class="fine">By sending this you agree to be contacted about your enquiry. We never share
-                                your details.</p>
+                            <p class="fine">By sending this you agree to be contacted about your enquiry and to our <a class="ul" href="privacy.html">Privacy Policy</a>.</p>
                         </form>
                     </div>
                 </div>
@@ -156,15 +168,8 @@
                 <a class="btn btn--y" href="#book">Book a call</a>
             </div>
             <div class="fcols">
-                <div class="fcol"><span class="lab">Services</span><a href="index.html#services">Brand partnership</a><a
-                        href="index.html#services">Marketplace listings</a><a href="index.html#services">Warehouse
-                        logistics</a><a href="index.html#services">Bulk purchasing</a></div>
-                <div class="fcol"><span class="lab">Company</span><a href="partnerships.html">For brands</a><a
-                        href="about.html">About</a><a href="index.html#process">How it works</a><a
-                        href="index.html#terms">Terms</a><a href="index.html#faq">FAQ</a><a href="#book">Contact</a>
-                </div>
-                <div class="fcol"><span class="lab">We sell
-                        on</span><span>Amazon</span><span>Walmart</span><span>Temu</span><span>Faire</span></div>
+                <div class="fcol"><span class="lab">Company</span><a href="partnerships.html">For brands</a><a href="about.html">About</a><a href="index.html#process">How it works</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a></div>
+                <div class="fcol"><span class="lab">Legal</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookies.html">Cookie Policy</a></div>
             </div>
         </div>
         <div class="tape" aria-hidden="true">
@@ -177,9 +182,8 @@
             </div>
         </div>
         <div class="wrap fbase">
-            <div><span>Columbus, OH</span><a href="mailto:sales@colorpanther.com">sales@colorpanther.com</a><span>© 2026
-                    Color Panther</span></div>
-            <div><a href="#">Cookies Policy</a><a href="#">Legal Terms</a><a href="#">Privacy Policy</a></div>
+            <div><span>© 2026 Color Panther</span><span>Columbus, OH</span></div>
+            <div><a href="mailto:sales@colorpanther.com">sales@colorpanther.com</a></div>
         </div>
     </footer>
 

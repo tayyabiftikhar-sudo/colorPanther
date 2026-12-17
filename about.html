@@ -11,10 +11,26 @@
         crossorigin>
     <link rel="preload" href="assets/fonts/SchibstedGrotesk-VariableFont_wght.woff2" as="font" type="font/woff2"
         crossorigin>
+    <meta name="theme-color" content="#0E1620">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://colorpanther.com/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Color Panther">
+    <meta property="og:title" content="About | Color Panther">
+    <meta property="og:description" content="Color Panther is a U.S.-based e-commerce distributor operating since 2021, working with brands across Amazon, Walmart, Temu and Faire.">
+    <meta property="og:url" content="https://colorpanther.com/about.html">
+    <meta property="og:image" content="https://colorpanther.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="assets/styles/style.css">
     <script>
-        document.documentElement.classList.add("js");
-        try { if (localStorage.getItem("cp-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark") } catch (e) { }
+        (function () {
+            var h = document.documentElement; h.classList.add("js");
+            try {
+                if (localStorage.getItem("cp-theme") === "dark") h.setAttribute("data-theme", "dark");
+                if (sessionStorage.getItem("cp-go")) { sessionStorage.removeItem("cp-go"); h.classList.add("cp-in", "nopre"); setTimeout(function () { h.classList.remove("cp-in") }, 2500) }
+                if (sessionStorage.getItem("cp-seen")) h.classList.add("nopre");
+            } catch (e) { }
+        })();
     </script>
 </head>
 
@@ -42,8 +58,7 @@
             <button class="btn menu" id="mb" type="button" aria-expanded="false" aria-controls="mp">Menu</button>
         </div>
         <div class="mp" id="mp"><a href="index.html#services">Services</a><a href="index.html#process">How it
-                works</a><a href="partnerships.html">For brands</a><a href="about.html">About</a><a
-                href="index.html#terms">Terms</a><a href="index.html#faq">FAQ</a><a href="contact.html#book">Book a
+                works</a><a href="partnerships.html">For brands</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a><a href="contact.html#book">Book a
                 call</a></div>
     </header>
 
@@ -53,13 +68,12 @@
                 <video class="hero__video" muted loop playsinline preload="none"
                     poster="assets/media/images/poster.webp" aria-hidden="true" tabindex="-1">
                     <source data-src="assets/media/videos/Bg-Vid-25Fps.webm" type="video/webm">
-                    <!-- <source data-src="assets/media/videos/bg-vid-25fps.mp4" type="video/mp4"> -->
+                    <source data-src="assets/media/videos/bg-vid-25fps.mp4" type="video/mp4">
                 </video>
                 <div class="hero__shade"></div>
                 <p class="lab rv"><a href="index.html">Home</a><span>/</span><span>About</span></p>
                 <h1 data-split>Building brands. Connecting products with people.</h1>
-                <p class="lead rv" style="--d:.2s">Color Panther is a U.S.-based e-commerce distributor. We take
-                    products to customers through Amazon, Walmart, Temu and Faire.</p>
+                <p class="lead rv" style="--d:.2s">A U.S.-based e-commerce distributor, helping brands reach shoppers online since 2021.</p>
                 <div class="hero__cta rv" style="--d:.3s"><a class="btn btn--y" href="contact.html#message">Get in
                         touch</a><a class="btn" href="#approach">How we work</a></div>
             </div>
@@ -75,11 +89,8 @@
                     <div class="rv">
                         <!-- Replace with the real story: why Color Panther started, what kinds of brands you work with. Keep it factual and specific. -->
                         <div class="pg-copy">
-                            <p>Color Panther started in 2021 to give brands a partner for marketplace selling, so they
-                                can focus on the product instead of learning four platforms from scratch.</p>
-                            <p>We buy at wholesale and operate on our own margin, like any distributor. We run the
-                                listings and the marketplace operations, and warehouses across the US keep orders
-                                moving. There are no service fees for the brand.</p>
+                            <p>Color Panther started in 2021 to give brands a partner for marketplace selling, so they can focus on the product instead of learning four platforms.</p>
+                            <p>We buy at wholesale and run on our own margin, like any distributor. We handle listings and marketplace operations, and brands pay no service fees.</p>
                         </div>
                         <dl class="ledger">
                             <div>
@@ -91,16 +102,8 @@
                                 <dd>Columbus, OH</dd>
                             </div>
                             <div>
-                                <dt>Operations</dt>
-                                <dd>Warehouses across the US, with logistics available</dd>
-                            </div>
-                            <div>
-                                <dt>Sells on</dt>
-                                <dd>Amazon, Walmart, Temu and Faire</dd>
-                            </div>
-                            <div>
-                                <dt>Approach</dt>
-                                <dd>Partnership with the brand, no service fees</dd>
+                                <dt>Warehouses</dt>
+                                <dd>Warehouses across the US</dd>
                             </div>
                         </dl>
                         <!-- Optional: add a real photo of the team or warehouse here. -->
@@ -116,29 +119,26 @@
                         <span class="lab">Where we sell</span>
                         <h2>Four marketplaces, four kinds of shopper.</h2>
                     </div>
-                    <p>Each channel reaches a different audience, so brands get more than one way in.</p>
+                    <p>Each channel reaches a different audience.</p>
                 </div>
-                <!-- Edit the descriptions to match your storefronts. When you have storefront URLs, replace each "Link coming" span with <a href="URL" target="_blank" rel="noopener">View storefront ↗</a>. -->
+                <!-- Edit the descriptions to match your storefronts. When you have storefront URLs, add <a href="URL" target="_blank" rel="noopener">View storefront ↗</a> at the end of each list item. -->
                 <ul class="mk rv">
                     <li>
                         <h3>Amazon</h3>
-                        <p>A broad, general-purpose marketplace with a very large shopper base.</p><span
-                            class="soon">Link coming</span>
+                        <p>A broad, general-purpose marketplace with a very large shopper base.</p>
                     </li>
                     <li>
                         <h3>Walmart</h3>
                         <p>One of the largest U.S. retailers, with a growing online marketplace for everyday shoppers.
-                        </p><span class="soon">Link coming</span>
+                        </p>
                     </li>
                     <li>
                         <h3>Temu</h3>
-                        <p>A value-focused marketplace with a fast-growing audience.</p><span class="soon">Link
-                            coming</span>
+                        <p>A value-focused marketplace with a fast-growing audience.</p>
                     </li>
                     <li>
                         <h3>Faire</h3>
-                        <p>A wholesale marketplace that connects brands with independent retailers.</p><span
-                            class="soon">Link coming</span>
+                        <p>A wholesale marketplace that connects brands with independent retailers.</p>
                     </li>
                 </ul>
             </div>
@@ -151,7 +151,7 @@
                         <span class="lab">Our approach</span>
                         <h2>Discover, develop, distribute, grow.</h2>
                     </div>
-                    <p>The four things we do for every brand we work with.</p>
+                    <p>How we work with every brand.</p>
                 </div>
                 <!-- Confirm this matches how the company actually operates. -->
                 <ol class="hz rv">
@@ -196,16 +196,8 @@
                 <a class="btn btn--y" href="contact.html#book">Start a partnership</a>
             </div>
             <div class="fcols">
-                <div class="fcol"><span class="lab">Services</span><a href="index.html#services">Brand partnership</a><a
-                        href="index.html#services">Marketplace listings</a><a href="index.html#services">Warehouse
-                        logistics</a><a href="index.html#services">Bulk purchasing</a></div>
-                <div class="fcol"><span class="lab">Company</span><a href="partnerships.html">For brands</a><a
-                        href="about.html">About</a><a href="index.html#process">How it works</a><a
-                        href="index.html#terms">Terms</a><a href="index.html#faq">FAQ</a><a
-                        href="contact.html">Contact</a>
-                </div>
-                <div class="fcol"><span class="lab">We sell
-                        on</span><span>Amazon</span><span>Walmart</span><span>Temu</span><span>Faire</span></div>
+                <div class="fcol"><span class="lab">Company</span><a href="partnerships.html">For brands</a><a href="about.html">About</a><a href="index.html#process">How it works</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a></div>
+                <div class="fcol"><span class="lab">Legal</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookies.html">Cookie Policy</a></div>
             </div>
         </div>
         <div class="tape" aria-hidden="true">
@@ -218,9 +210,8 @@
             </div>
         </div>
         <div class="wrap fbase">
-            <div><span>Columbus, OH</span><a href="mailto:sales@colorpanther.com">sales@colorpanther.com</a><span>© 2026
-                    Color Panther</span></div>
-            <div><a href="#">Cookies Policy</a><a href="#">Legal Terms</a><a href="#">Privacy Policy</a></div>
+            <div><span>© 2026 Color Panther</span><span>Columbus, OH</span></div>
+            <div><a href="mailto:sales@colorpanther.com">sales@colorpanther.com</a></div>
         </div>
     </footer>
 

@@ -44,20 +44,20 @@
     z-index: 9999;
     display: grid;
     place-items: center;
-    background: var(--bg);
-    color: var(--night);
-    transition: transform 1s cubic-bezier(.8, 0, .2, 1)
+    background: var(--night);
+    color: var(--nightink);
+    transition: transform .6s cubic-bezier(.76, 0, .24, 1)
 }
 
 #pre span {
-    font: 700 clamp(80px, 16vw, 200px) 'Inter', sans-serif;
-    letter-spacing: -.07em;
-    animation: pre-pop 1s cubic-bezier(.2, .8, .2, 1) both
+    font: 700 clamp(64px, 12vw, 140px) var(--serif);
+    letter-spacing: -.06em;
+    animation: pre-pop .6s var(--ease) both
 }
 
 @keyframes pre-pop {
     from {
-        transform: scale(.4) rotate(-12deg);
+        transform: translateY(14px);
         opacity: 0
     }
 }
@@ -70,84 +70,52 @@ html.loaded #pre {
     transform: translateY(-100%)
 }
 
-@media(prefers-reduced-motion:reduce) {
-    #pre {
-        display: none
-    }
+.nopre #pre {
+    display: none
 }
 
-/* ==========================================
-   COLOR PANTHER — PAGE TRANSITIONS
-   Native CSS View Transitions API
-========================================== */
-
-/* Enable cross-document page transitions */
-@view-transition {
-    navigation: auto
+/* page curtain: drops over the page when you leave, lifts when the next page is ready */
+html::before,
+html::after {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+    transition: transform .42s cubic-bezier(.76, 0, .24, 1)
 }
 
-/* ------------------------------------------
-   Transition configuration
------------------------------------------- */
-:root {
-    --page-transition-duration: 750ms;
-    --page-transition-easing: cubic-bezier(0.76, 0, 0.24, 1)
+html::before {
+    content: "";
+    z-index: 9998;
+    background: var(--night)
 }
 
-/* Keep transition layers above the page */
-::view-transition {
-    background: var(--bg, #F7F5F2)
+html::after {
+    content: "cp.";
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    color: var(--nightink);
+    font: 700 clamp(64px, 12vw, 140px)/1 var(--serif);
+    letter-spacing: -.06em
 }
 
-/* ------------------------------------------
-   Old page — slides out to the left
------------------------------------------- */
-::view-transition-old(root) {
-    animation: page-exit var(--page-transition-duration) var(--page-transition-easing) both;
-    transform-origin: left center
+html.cp-out::before,
+html.cp-out::after,
+html.cp-in::before,
+html.cp-in::after {
+    transform: none
 }
 
-/* ------------------------------------------
-   New page — enters from the right
------------------------------------------- */
-::view-transition-new(root) {
-    animation: page-enter var(--page-transition-duration) var(--page-transition-easing) both;
-    transform-origin: right center
-}
-
-/* ------------------------------------------
-   Keyframes
------------------------------------------- */
-@keyframes page-exit {
-    from {
-        transform: translateX(0);
-        opacity: 1
-    }
-
-    to {
-        transform: translateX(-100%);
-        opacity: 1
-    }
-}
-
-@keyframes page-enter {
-    from {
-        transform: translateX(100%);
-        opacity: 1
-    }
-
-    to {
-        transform: translateX(0);
-        opacity: 1
-    }
-}
-
-/* ------------------------------------------
-   Accessibility: reduced motion
------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-    @view-transition {
-        navigation: none
+
+    #pre,
+    html::before,
+    html::after {
+        display: none
     }
 }
 
@@ -490,8 +458,7 @@ body.dockon .nl a.nl__s {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
+    justify-content: flex-end;
     min-height: max(100svh, 640px);
     color: #fff;
     background: #18222D url(../warehouse-poster.jpg) center / cover
@@ -514,26 +481,12 @@ body.dockon .nl a.nl__s {
     background: linear-gradient(180deg, rgba(10, 16, 24, .78) 0%, rgba(10, 16, 24, .5) 38%, rgba(10, 16, 24, .92) 100%), rgba(10, 16, 24, .25)
 }
 
-.hero__top {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: calc(64px + clamp(20px, 3vw, 36px) + env(safe-area-inset-top, 0px)) var(--pad) 0
-}
-
-.hero .lab {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 26px;
-    color: rgba(255, 255, 255, .8)
-}
-
 .hero__main {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 32px 56px;
     align-items: end;
-    padding: 0 var(--pad);
+    padding: calc(64px + 48px + env(safe-area-inset-top, 0px)) var(--pad) clamp(40px, 6vw, 80px);
     max-width: 1280px;
     width: 100%;
     margin: 0 auto
@@ -618,37 +571,6 @@ body.dockon .nl a.nl__s {
     background: var(--y2);
     border-color: var(--y2);
     color: #0E1620
-}
-
-.hero__facts {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    width: calc(100% - 2 * var(--pad));
-    max-width: calc(1280px - 2 * var(--pad));
-    margin: 0 auto 12px;
-    border-top: 1px solid rgba(255, 255, 255, .25)
-}
-
-.hero__facts div {
-    padding: 18px 20px 22px 0
-}
-
-.hero__facts div+div {
-    padding-left: 20px;
-    border-left: 1px solid rgba(255, 255, 255, .18)
-}
-
-.hero__facts dt {
-    font: 500 11px/1.4 var(--sans);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, .6)
-}
-
-.hero__facts dd {
-    margin-top: 4px;
-    font-size: clamp(15px, 1.4vw, 18px);
-    font-weight: 500
 }
 
 /* ---------- partners marquee ---------- */
@@ -878,14 +800,6 @@ body.dockon .nl a.nl__s {
     border: 1px solid var(--line)
 }
 
-/* ---------- process: winding path ---------- */
-
-/* ---------- terms ---------- */
-
-/* ---------- faq: folder cards ---------- */
-
-/* ---------- results + testimonial (hidden until filled in) ---------- */
-
 /* ---------- footer: dark, with packing-tape ribbons ---------- */
 footer {
     margin: clamp(72px, 10vw, 128px) clamp(10px, 1.5vw, 20px) clamp(10px, 1.5vw, 20px);
@@ -939,7 +853,7 @@ footer .btn--y:hover {
 
 .fcols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 32px;
     align-content: start;
     padding-top: 8px
@@ -1508,19 +1422,6 @@ form {
         top: calc(76px + var(--n) * 12px)
     }
 
-    .hero__facts {
-        grid-template-columns: 1fr 1fr
-    }
-
-    .hero__facts div:nth-child(3) {
-        padding-left: 0;
-        border-left: 0
-    }
-
-    .hero__facts div:nth-child(n+3) {
-        border-top: 1px solid rgba(255, 255, 255, .18)
-    }
-
     .nav {
         gap: 12px;
         height: 58px
@@ -1533,10 +1434,6 @@ form {
     .path {
         height: auto;
         padding-left: 4px
-    }
-
-    .fcols {
-        grid-template-columns: 1fr 1fr
     }
 
     .dock>a[data-s] {
@@ -1721,7 +1618,7 @@ form {
     font: 500 10px/1 var(--sans);
     letter-spacing: .08em;
     text-transform: uppercase;
-    transition: background .45s var(--ease), color .45s, border-color .45s;
+    transition: background .3s var(--ease), color .3s, border-color .3s;
     transition-delay: var(--d, 0s)
 }
 
@@ -1873,10 +1770,6 @@ form {
         border-top: 1px solid var(--line)
     }
 }
-
-/* ---------- testimonials ---------- */
-
-/* ---------- testimonials: three plain columns ---------- */
 
 /* ---------- terms: term sheet + PO bar ---------- */
 
@@ -2128,58 +2021,6 @@ form {
     }
 }
 
-/* ---------- terms: dark band + PO calculator ---------- */
-.tm2 {
-    display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-    gap: 48px clamp(40px, 6vw, 96px);
-    align-items: start
-}
-
-.tlede {
-    max-width: 26ch;
-    margin-bottom: 36px;
-    font: 400 clamp(22px, 2.2vw, 30px)/1.3 var(--serif);
-    letter-spacing: -.015em
-}
-
-.dk div {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 6px 20px;
-    padding: 16px 0;
-    border-top: 1px solid rgba(255, 255, 255, .14)
-}
-
-.dk div:last-child {
-    border-bottom: 1px solid rgba(255, 255, 255, .14)
-}
-
-.dk dt {
-    font: 500 12px/1.7 var(--sans);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #7D8A97
-}
-
-.dk dd {
-    max-width: 40ch;
-    color: #DDE4EA;
-    font-size: 16px
-}
-
-@media (max-width: 1000px) {
-    .tm2 {
-        grid-template-columns: 1fr
-    }
-}
-
-@media (max-width: 560px) {
-    .dk div {
-        grid-template-columns: 1fr
-    }
-}
-
 /* ---------- process: full-width road, text spread beside the nodes ---------- */
 @media (min-width: 721px) {
     .path {
@@ -2250,163 +2091,6 @@ form {
     will-change: transform
 }
 
-/* ---------- terms: term-sheet builder ---------- */
-.ts h3 {
-    font: 600 clamp(24px, 2.4vw, 32px)/1.15 var(--serif);
-    letter-spacing: -.02em
-}
-
-.ts__h {
-    margin: 8px 0 22px;
-    color: #93A0AD;
-    font-size: 15px
-}
-
-.ts__pick {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px
-}
-
-.ts__pick button {
-    display: grid;
-    grid-template-columns: 22px 1fr;
-    column-gap: 12px;
-    row-gap: 2px;
-    align-items: center;
-    padding: 14px 16px;
-    border: 1px solid rgba(255, 255, 255, .18);
-    border-radius: 12px;
-    background: transparent;
-    color: #DDE4EA;
-    text-align: left;
-    cursor: pointer;
-    transition: background .25s, border-color .25s
-}
-
-.ts__pick button:hover {
-    border-color: rgba(255, 255, 255, .4)
-}
-
-.ts__pick button:focus-visible {
-    outline: 2px solid var(--y);
-    outline-offset: 2px
-}
-
-.ts__pick b {
-    font-weight: 500;
-    font-size: 15px
-}
-
-.ts__pick small {
-    grid-column: 2;
-    color: #7D8A97;
-    font-size: 12.5px
-}
-
-.ts__tick {
-    grid-row: 1 / 3;
-    width: 20px;
-    height: 20px;
-    border: 1.5px solid #7D8A97;
-    border-radius: 50%;
-    position: relative;
-    transition: background .25s, border-color .25s
-}
-
-.ts__pick button.on {
-    background: rgba(203, 216, 228, .1);
-    border-color: var(--y)
-}
-
-.ts__pick button.on .ts__tick {
-    background: var(--y);
-    border-color: var(--y)
-}
-
-.ts__pick button.on .ts__tick::after {
-    content: "";
-    position: absolute;
-    left: 6px;
-    top: 2.5px;
-    width: 5px;
-    height: 9px;
-    border: solid #0E1620;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg)
-}
-
-.ts__sheet {
-    margin-top: 18px;
-    padding: 6px clamp(18px, 2.4vw, 28px) 20px;
-    border-radius: 14px;
-    background: #E9EEF2;
-    color: #0E1620
-}
-
-.ts__top {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px 0 12px;
-    border-bottom: 2px solid #0E1620;
-    font: 600 12px/1 var(--sans);
-    letter-spacing: .08em;
-    text-transform: uppercase
-}
-
-.ts__top span:last-child {
-    color: #5B6773;
-    font-weight: 500
-}
-
-.ts__lines li {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 4px 18px;
-    padding: 13px 0;
-    border-bottom: 1px solid #C3CCD5;
-    animation: tsin .4s var(--ease)
-}
-
-.ts__lines li[hidden] {
-    display: none
-}
-
-.ts__lines b {
-    font-weight: 600;
-    font-size: 14px
-}
-
-.ts__lines span {
-    font-size: 14px;
-    color: #3A4652
-}
-
-.ts__fee {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding-top: 16px
-}
-
-.ts__fee span {
-    font: 600 12px/1 var(--sans);
-    letter-spacing: .08em;
-    text-transform: uppercase
-}
-
-.ts__fee b {
-    font: 500 34px/1 var(--sans);
-    letter-spacing: -.03em
-}
-
-.ts__n {
-    margin-top: 14px;
-    color: #7D8A97;
-    font-size: 13px
-}
-
 @keyframes tsin {
     from {
         opacity: 0;
@@ -2416,16 +2100,6 @@ form {
     to {
         opacity: 1;
         transform: none
-    }
-}
-
-@media (max-width: 560px) {
-    .ts__pick {
-        grid-template-columns: 1fr
-    }
-
-    .ts__lines li {
-        grid-template-columns: 1fr
     }
 }
 
@@ -2545,10 +2219,6 @@ form {
         position: static
     }
 }
-
-/* ---------- inner pages: rows, equation, story, facts ---------- */
-
-/* ---------- inner pages: rows, split, steps, principles, facts, cta ---------- */
 
 /* Styles for about.html and partnerships.html only. Uses the variables and base components from style.css. */
 .pagehero .hero__cta {
@@ -2996,5 +2666,193 @@ form {
 @media (min-width: 721px) {
     .dock__sheet {
         display: none !important
+    }
+}
+
+/* ---------- contact: section headings ---------- */
+.cgrid>div {
+    padding-top: 22px;
+    border-top: 1px solid var(--ink)
+}
+
+.cgrid h2 {
+    margin-bottom: 10px;
+    font: 600 clamp(28px, 3.2vw, 44px)/1.08 var(--serif);
+    letter-spacing: -.025em
+}
+
+.cgrid .sm {
+    max-width: 44ch;
+    margin-bottom: 18px;
+    color: var(--mut)
+}
+
+/* booking calendar: skeleton while the Calendly widget loads */
+.cal.busy .cal-ph {
+    display: none
+}
+
+.cal.busy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--line), var(--line)) 28px 28px / 38% 20px no-repeat,
+        linear-gradient(var(--line), var(--line)) 28px 68px / 62% 12px no-repeat,
+        linear-gradient(var(--alt), var(--alt)) 28px 112px / calc(100% - 56px) calc(100% - 140px) no-repeat,
+        var(--field)
+}
+
+.cal.busy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--field) 70%, transparent) 50%, transparent 70%) 0 0 / 250% 100%;
+    animation: shim 1.3s linear infinite
+}
+
+@keyframes shim {
+    from {
+        background-position: 150% 0
+    }
+
+    to {
+        background-position: -100% 0
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cal.busy::after {
+        animation: none
+    }
+}
+
+/* ---------- legal pages and 404 ---------- */
+.pagehero--s {
+    min-height: 0
+}
+
+.pagehero--s .hero__in {
+    padding-top: 72px;
+    padding-bottom: 44px
+}
+
+.pagehero--s h1 {
+    max-width: none;
+    font-size: clamp(40px, 5.5vw, 76px)
+}
+
+.lg {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+    gap: 40px clamp(40px, 7vw, 112px);
+    align-items: start;
+    padding-top: clamp(40px, 6vw, 72px)
+}
+
+.lg__toc {
+    position: sticky;
+    top: 100px;
+    display: grid;
+    border-top: 1px solid var(--ink)
+}
+
+.lg__toc a {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--mut);
+    font-size: 15px;
+    transition: color .2s
+}
+
+.lg__toc a:hover {
+    color: var(--ink)
+}
+
+.lg__b {
+    max-width: 68ch
+}
+
+.lg__b h2 {
+    margin: 48px 0 12px;
+    font: 600 clamp(22px, 2.2vw, 28px)/1.2 var(--serif);
+    letter-spacing: -.02em;
+    scroll-margin-top: 90px
+}
+
+.lg__b h2:first-child {
+    margin-top: 0
+}
+
+.lg__b p,
+.lg__b li {
+    font-size: 16.5px;
+    line-height: 1.65
+}
+
+.lg__b p+p,
+.lg__b ul+p {
+    margin-top: 12px
+}
+
+.lg__b ul {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding-left: 20px;
+    list-style: disc
+}
+
+.lg__b a {
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.lg__t {
+    margin-top: 16px;
+    overflow-x: auto
+}
+
+.lg__t table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 15px
+}
+
+.lg__t th,
+.lg__t td {
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top
+}
+
+.lg__t th {
+    border-bottom-color: var(--ink);
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mut)
+}
+
+.lg__more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 48px
+}
+
+@media (max-width: 900px) {
+    .lg {
+        grid-template-columns: minmax(0, 1fr)
+    }
+
+    .lg__toc {
+        position: static
     }
 }

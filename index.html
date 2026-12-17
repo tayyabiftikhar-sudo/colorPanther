@@ -12,10 +12,26 @@
     <link rel="preload" href="assets/fonts/SchibstedGrotesk-VariableFont_wght.woff2" as="font" type="font/woff2"
         crossorigin>
     <link rel="preload" href="assets/warehouse-poster.jpg" as="image" fetchpriority="high">
+    <meta name="theme-color" content="#0E1620">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://colorpanther.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Color Panther">
+    <meta property="og:title" content="Color Panther | Your brand’s partner on Amazon, Walmart, Temu and Faire">
+    <meta property="og:description" content="U.S.-based e-commerce partner for brands since 2021. We work with brands to sell across Amazon, Walmart, Temu and Faire, with warehouse logistics available.">
+    <meta property="og:url" content="https://colorpanther.com/">
+    <meta property="og:image" content="https://colorpanther.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="assets/styles/style.css">
     <script>
-        document.documentElement.classList.add("js");
-        try { if (localStorage.getItem("cp-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark") } catch (e) { }
+        (function () {
+            var h = document.documentElement; h.classList.add("js");
+            try {
+                if (localStorage.getItem("cp-theme") === "dark") h.setAttribute("data-theme", "dark");
+                if (sessionStorage.getItem("cp-go")) { sessionStorage.removeItem("cp-go"); h.classList.add("cp-in", "nopre"); setTimeout(function () { h.classList.remove("cp-in") }, 2500) }
+                if (sessionStorage.getItem("cp-seen")) h.classList.add("nopre");
+            } catch (e) { }
+        })();
     </script>
 </head>
 
@@ -50,7 +66,7 @@
             <button class="btn menu" id="mb" type="button" aria-expanded="false" aria-controls="mp">Menu</button>
         </div>
         <div class="mp" id="mp"><a href="#services">Services</a><a href="#process">How it works</a><a
-                href="partnerships.html">For brands</a><a href="about.html">About</a><a href="#terms">Terms</a><a
+                href="partnerships.html">For brands</a><a href="about.html">About</a><a
                 href="#faq">FAQ</a><a href="contact.html#book">Partner with us</a></div>
     </header>
 
@@ -60,13 +76,9 @@
                 <video class="hero__video" muted loop playsinline preload="none"
                     poster="assets/media/images/poster.webp" aria-hidden="true" tabindex="-1">
                     <source data-src="assets/media/videos/Bg-Vid-25Fps.webm" type="video/webm">
-                    <!-- <source data-src="assets/media/videos/bg-vid-25fps.mp4" type="video/mp4"> -->
+                    <source data-src="assets/media/videos/bg-vid-25fps.mp4" type="video/mp4">
                 </video>
                 <div class="hero__shade"></div>
-                <div class="hero__top">
-                    <p class="lab rv"><span>E‑commerce distributor</span><span>Since 2021</span><span>Columbus,
-                            OH</span></p>
-                </div>
                 <div class="hero__main">
                     <h1 data-split>We partner with brands to grow on <span class="rot" data-keep
                             aria-label="Amazon, Walmart, Temu and Faire"><span style="--i:0"
@@ -75,31 +87,11 @@
                                 aria-hidden="true">Temu.</span><span style="--i:3"
                                 aria-hidden="true">Faire.</span></span></h1>
                     <div>
-                        <p class="lead rv" style="--d:.25s">We work alongside your brand on Amazon, Walmart, Temu and
-                            Faire. We run listings, fulfillment and marketplace operations, so you don’t have to learn
-                            four platforms from scratch.</p>
+                        <p class="lead rv" style="--d:.25s">We run listings, fulfillment and operations across four marketplaces, so your brand can focus on the product.</p>
                         <div class="hero__cta rv" style="--d:.35s"><a class="btn btn--y" href="contact.html#book">Start
                                 a partnership</a><a class="btn" href="#process">See how it works</a></div>
                     </div>
                 </div>
-                <dl class="hero__facts">
-                    <div>
-                        <dt>Approach</dt>
-                        <dd>Partnership with the brand</dd>
-                    </div>
-                    <div>
-                        <dt>Marketplaces</dt>
-                        <dd>Amazon, Walmart, Temu, Faire</dd>
-                    </div>
-                    <div>
-                        <dt>Warehouses</dt>
-                        <dd>Across the US</dd>
-                    </div>
-                    <div>
-                        <dt>Service fees</dt>
-                        <dd>None</dd>
-                    </div>
-                </dl>
             </div>
         </section>
 
@@ -136,8 +128,7 @@
                         <!-- <span class="lab">The problem</span> -->
                         <h2>Selling on four marketplaces is a full-time job.</h2>
                     </div>
-                    <p>Rules, listings and inventory, four times over. Most brands don’t have the time to learn it all.
-                    </p>
+                    <p>Four sets of rules, listings and inventory. Most brands don’t have the time.</p>
                 </div>
                 <div class="mx rv" id="mx" data-state="own">
                     <div class="mx__side">
@@ -145,13 +136,11 @@
                             <button type="button" data-s="own" aria-pressed="true">On your own</button>
                             <button type="button" data-s="us" aria-pressed="false">With Color Panther</button>
                         </div>
-                        <div class="mx__num"><b data-n>32</b><span class="o">jobs to learn and run yourself</span><span
+                        <div class="mx__num"><b data-n>32</b><span class="o">jobs to run yourself</span><span
                                 class="u">jobs left on your plate</span></div>
                         <div class="mx__cap">
-                            <p class="o">Selling on your own is slow. Four marketplaces mean four sets of rules to learn
-                                from scratch, before you sell a single unit.</p>
-                            <p class="u">Skip the learning curve. We already run all four and do it for you, at no
-                                additional cost.</p>
+                            <p class="o">Four marketplaces mean four rulebooks to learn before you sell a single unit.</p>
+                            <p class="u">We already run all four, at no additional cost to you.</p>
                         </div>
                     </div>
                     <div class="mx__grid" role="img"
@@ -187,8 +176,7 @@
                             <h3>Brand partnership</h3>
                         </div>
                         <div class="sc__r">
-                            <p>We work with your brand as an ongoing partner. Pricing and terms are agreed upfront, and
-                                we take the marketplaces off your plate.</p>
+                            <p>An ongoing partnership with pricing and terms agreed upfront, so the marketplaces are off your plate.</p>
                         </div>
                     </article>
                     <article class="sc sc--2">
@@ -196,8 +184,7 @@
                             <h3>Marketplace listings</h3>
                         </div>
                         <div class="sc__r">
-                            <p>Listing creation, optimization and brand-compliant content on Amazon, Walmart, Temu and
-                                Faire.</p>
+                            <p>Listing creation, optimization and brand-compliant content on every channel.</p>
                         </div>
                     </article>
                     <article class="sc sc--3">
@@ -213,8 +200,7 @@
                             <h3>Bulk purchasing</h3>
                         </div>
                         <div class="sc__r">
-                            <p>We can purchase in bulk when it works for both sides, and reorder based on performance.
-                            </p>
+                            <p>Purchase orders in bulk when it works for both sides, with reorders based on performance.</p>
                         </div>
                     </article>
                 </div>
@@ -228,7 +214,7 @@
                         <!-- <span class="lab">At a glance</span> -->
                         <h2>At a glance.</h2>
                     </div>
-                    <p>One partner, four marketplaces, no service fees.</p>
+                    <p>One partner, four marketplaces.</p>
                 </div>
                 <div class="stage">
                     <div class="ghost" aria-hidden="true"><span data-slide>Color Panther &nbsp;·&nbsp; Brand
@@ -238,11 +224,11 @@
                             <p>Amazon, Walmart, Temu and Faire.</p>
                         </article>
                         <article class="num num--n rv" style="--d:.08s"><span class="lab">Service fees</span><b>0</b>
-                            <p>We run on our own margin, like any distributor.</p>
+                            <p>We earn on our own margin, like any distributor.</p>
                         </article>
                         <article class="num num--o rv" style="--d:.16s"><span class="lab">Operating
                                 since</span><b>2021</b>
-                            <p>U.S.-based, with warehouses across the US.</p>
+                            <p>Based in Columbus, OH, with warehouses across the US.</p>
                         </article>
                         <article class="num num--p rv" style="--d:.24s"><span class="lab">To start</span><b>1</b>
                             <p>One conversation about your SKUs, pricing and terms.</p>
@@ -259,7 +245,7 @@
                         <!-- <span class="lab">Process</span> -->
                         <h2>How it works.</h2>
                     </div>
-                    <p>Four steps, from first conversation to reorder.</p>
+                    <p>Four steps, from first call to reorder.</p>
                 </div>
                 <div class="path" id="path">
                     <div class="path__g">
@@ -279,22 +265,19 @@
                     <ol class="path__t">
                         <li style="--y:12%">
                             <h3>Talk to us</h3>
-                            <p>Tell us about your brand and SKUs. We cover pricing, MOQ and what a partnership would
-                                look like.</p>
+                            <p>Tell us about your brand and SKUs. We cover pricing, MOQ and what a partnership looks like.</p>
                         </li>
                         <li style="--y:37%">
                             <h3>Agree terms</h3>
-                            <p>We settle wholesale pricing, MOQ and, where the margin supports it, an ad-spend
-                                percentage built into the pricing.</p>
+                            <p>We settle wholesale pricing and MOQ and, where margin allows, an ad-spend percentage built into the price.</p>
                         </li>
                         <li style="--y:62%">
                             <h3>Order and list</h3>
-                            <p>We send a purchase order and you ship to our warehouse. Brand-compliant listings go live
-                                on all four marketplaces.</p>
+                            <p>You ship to our warehouse against a purchase order, and listings go live on all four marketplaces.</p>
                         </li>
                         <li style="--y:87%">
                             <h3>Reorder</h3>
-                            <p>We reorder based on performance and keep volume growing over the long term.</p>
+                            <p>We reorder based on performance and keep volume growing over time.</p>
                         </li>
                     </ol>
                 </div>
@@ -348,71 +331,6 @@
             </div>
         </section>
 
-        <section class="dark" id="terms">
-            <div class="wrap">
-                <div class="head rv">
-                    <div>
-                        <!-- <span class="lab">Terms</span> -->
-                        <h2>Simple terms, built around the partnership.</h2>
-                    </div>
-                    <p>No hidden fees. Try the model yourself.</p>
-                </div>
-                <div class="tm2 rv">
-                    <div>
-                        <p class="tlede">We work as your partner and run on our own margin, like any distributor. No
-                            extra fees for our services.</p>
-                        <dl class="dk">
-                            <div>
-                                <dt>Service fees</dt>
-                                <dd>None.</dd>
-                            </div>
-                            <div>
-                                <dt>Model</dt>
-                                <dd>Partnership with the brand, with purchase orders where it makes sense.</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <div class="ts" id="ts">
-                        <h3>Build your partnership</h3>
-                        <p class="ts__h">Pick what you need and watch the term sheet fill in.</p>
-                        <div class="ts__pick">
-                            <button type="button" class="on" aria-pressed="true" data-k="list"><span
-                                    class="ts__tick"></span><b>Marketplace listings</b><small>Amazon, Walmart, Temu,
-                                    Faire</small></button>
-                            <button type="button" aria-pressed="false" data-k="log"><span
-                                    class="ts__tick"></span><b>Warehouse logistics</b><small>Across the
-                                    US</small></button>
-                            <button type="button" aria-pressed="false" data-k="bulk"><span
-                                    class="ts__tick"></span><b>Bulk purchasing</b><small>When it makes
-                                    sense</small></button>
-                            <button type="button" aria-pressed="false" data-k="ads"><span
-                                    class="ts__tick"></span><b>Advertising</b><small>When the margin supports
-                                    it</small></button>
-                        </div>
-                        <div class="ts__sheet">
-                            <div class="ts__top"><span>Your term sheet</span><span id="ts-count">1 of 4 selected</span>
-                            </div>
-                            <ul class="ts__lines">
-                                <li><b>Partnership</b><span>We work with the brand as a partner, on our own
-                                        margin.</span></li>
-                                <li data-k="list"><b>Marketplace listings</b><span>Brand-compliant listings on Amazon,
-                                        Walmart, Temu and Faire.</span></li>
-                                <li data-k="log" hidden><b>Warehouse logistics</b><span>Warehouses across the US, with
-                                        logistics operations available.</span></li>
-                                <li data-k="bulk" hidden><b>Bulk purchasing</b><span>Purchase orders in bulk, only where
-                                        it makes sense for the brand.</span></li>
-                                <li data-k="ads" hidden><b>Advertising</b><span>Only when the margin supports it. A
-                                        percentage is agreed upfront and built into the PO pricing.</span></li>
-                            </ul>
-                            <div class="ts__fee"><span>Service fees</span><b>None</b></div>
-                        </div>
-                        <p class="ts__n">A summary, not a contract. Final terms are agreed with each brand.</p>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-
         <section class="sec" id="faq">
             <div class="wrap">
                 <div class="faqx">
@@ -425,39 +343,19 @@
                     <div class="faq rv">
                         <details open>
                             <summary>Do you charge any fees for your services?</summary>
-                            <p>No. We don’t take any extra money for our services. Like any other distributor, we buy at
-                                wholesale and operate on our margin.</p>
+                            <p>No. Like any distributor, we buy at wholesale and operate on our own margin, with no extra service fees.</p>
                         </details>
                         <details>
                             <summary>What do you need from us to get started?</summary>
-                            <p>Your wholesale pricing, MOQ requirements, available SKUs and terms. We’ll go through them
-                                together on a call.</p>
-                        </details>
-                        <details>
-                            <summary>How do pricing and MOQ work?</summary>
-                            <p>We agree wholesale pricing and MOQ with each brand upfront, as part of the first
-                                conversation, so there are no surprises on the purchase order.</p>
+                            <p>Your wholesale pricing, MOQ, available SKUs and terms. We agree pricing and MOQ upfront on the first call, so there are no surprises on the purchase order.</p>
                         </details>
                         <details>
                             <summary>Do you buy in bulk?</summary>
-                            <p>Where it makes sense, yes. We work as a partner first, and size purchase orders to what
-                                each brand and product can support.</p>
+                            <p>Where it makes sense, yes. We work as a partner first, and size purchase orders to what each brand and product can support.</p>
                         </details>
                         <details>
                             <summary>How do you handle advertising?</summary>
-                            <p>Ads are expensive, so we only run them when the margin supports it. We usually agree a
-                                fixed percentage with the brand upfront and build it into the PO pricing. For example,
-                                on a $10,000 PO with a 10% ad-spend agreement, the PO stays $10,000 and the pricing
-                                already accounts for $1,000 of ad spend.</p>
-                        </details>
-                        <details>
-                            <summary>Where are you based?</summary>
-                            <p>We’re U.S.-based, in Columbus, OH, with warehouses across the US. Warehouse logistics
-                                operations are available. We’ve been operating since 2021.</p>
-                        </details>
-                        <details>
-                            <summary>Which marketplaces do you sell on?</summary>
-                            <p>Amazon, Walmart, Temu and Faire.</p>
+                            <p>We only run ads when the margin supports it. We agree a fixed percentage with the brand upfront and build it into the PO pricing. On a $10,000 PO with a 10% ad-spend agreement, the PO stays $10,000 and the pricing already accounts for $1,000 of ad spend.</p>
                         </details>
                     </div>
                 </div>
@@ -472,15 +370,8 @@
                 <a class="btn btn--y" href="contact.html#book">Start a partnership</a>
             </div>
             <div class="fcols">
-                <div class="fcol"><span class="lab">Services</span><a href="#services">Brand partnership</a><a
-                        href="#services">Marketplace listings</a><a href="#services">Warehouse logistics</a><a
-                        href="#services">Bulk purchasing</a></div>
-                <div class="fcol"><span class="lab">Company</span><a href="partnerships.html">For brands</a><a
-                        href="about.html">About</a><a href="#process">How it works</a><a href="#terms">Terms</a><a
-                        href="#faq">FAQ</a><a href="contact.html">Contact</a></div>
-                <!-- We sell on: turn these into links once you have the storefront URLs -->
-                <div class="fcol"><span class="lab">We sell
-                        on</span><span>Amazon</span><span>Walmart</span><span>Temu</span><span>Faire</span></div>
+                <div class="fcol"><span class="lab">Company</span><a href="partnerships.html">For brands</a><a href="about.html">About</a><a href="#process">How it works</a><a href="#faq">FAQ</a><a href="contact.html">Contact</a></div>
+                <div class="fcol"><span class="lab">Legal</span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="cookies.html">Cookie Policy</a></div>
             </div>
         </div>
         <div class="tape" aria-hidden="true">
@@ -493,19 +384,15 @@
             </div>
         </div>
         <div class="wrap fbase">
-            <!-- Add the full Columbus street address and zip here -->
-            <div><span>Columbus, OH</span><a href="mailto:sales@colorpanther.com">sales@colorpanther.com</a><span>© 2026
-                    Color Panther</span></div>
-            <div><a href="#">Cookies Policy</a><a href="#">Legal Terms</a><a href="#">Privacy Policy</a></div>
+            <div><span>© 2026 Color Panther</span><span>Columbus, OH</span></div>
+            <div><a href="mailto:sales@colorpanther.com">sales@colorpanther.com</a></div>
         </div>
     </footer>
 
     <button class="up" id="up" type="button" aria-label="Back to top">↑</button>
     <div class="dock">
         <a class="dock__logo" href="#top" aria-label="Home">cp.</a>
-        <a data-s="services" href="#services">Services</a><a data-s="process" href="#process">Process</a><a
-            data-s="slider" href="#slider">Partners</a><a data-s="terms" href="#terms">Terms</a><a data-s="faq"
-            href="#faq">FAQ</a>
+        <a data-s="services" href="#services">Services</a><a data-s="process" href="#process">Process</a><a data-s="voice" href="#voice">Reviews</a><a data-s="faq" href="#faq">FAQ</a>
         <a class="dock__cta" href="contact.html#book">Partner with us</a>
     </div>
 
