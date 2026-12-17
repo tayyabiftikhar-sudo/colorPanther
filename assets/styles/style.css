@@ -596,26 +596,26 @@ body.dockon .nl a.nl__s {
 
 .lgrp {
     display: flex;
-    gap: 40px;
+    gap: 30px;
     padding-right: 40px
 }
 
 .lgrp li {
     flex: none;
-    width: 160px;
+    width: 140px;
     height: 68px;
     display: grid;
     place-items: center
 }
 
 .lgrp img {
-    max-width: 150px;
-    max-height: 56px;
+    max-width: 170px;
+    max-height: 76px;
     object-fit: contain
 }
 
 [data-theme=dark] .lgrp li {
-    background: #EEF2F6;
+    background: transparent;
     border-radius: 10px
 }
 
