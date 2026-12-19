@@ -1,4 +1,4 @@
-/* Color Panther v2: theme, menu, scroll effects, tape ribbons, Calendly, contact form */
+/* Color Panther v2: theme, menu, scroll effects, Calendly, contact form */
 (function () {
     "use strict";
     var d = document, de = d.documentElement;
@@ -80,14 +80,6 @@
         setTimeout(function () { location.href = a.href }, 420);
     });
 
-    /* ---- packing-tape ribbons (repeat text so the loop is seamless) ---- */
-    $$(".rt").forEach(function (rt) {
-        var words = (rt.getAttribute("data-t") || rt.textContent).split("|"), html = "";
-        for (var r = 0; r < 8; r++) words.forEach(function (w) { html += "<span>" + w.trim() + "</span><i>///</i>" });
-        rt.innerHTML = html;
-        rt.parentNode.appendChild(rt.cloneNode(true));
-    });
-
     /* ---- dock on small screens: a "sections" button opens the page's section list ---- */
     var dk = $(".dock"), dcur = null;
     if (dk) {
@@ -108,22 +100,109 @@
         }
     }
 
+    
+    /* ---- logo marquee: enough copies that the loop never shows a gap or snaps, at any screen width ---- */
+    var lrow = $(".lrow");
+    if (lrow) {
+        var lbase = $(".lgrp", lrow), lorig = lbase.cloneNode(true), lw = 0;
+        var lfit = function () {
+            var gw = lbase.getBoundingClientRect().width;
+            if (!gw) return;
+            var half = Math.max(1, Math.ceil(window.innerWidth * 1.05 / gw));
+            if (half === lw) return;
+            lw = half;
+            $$(".lgrp", lrow).forEach(function (g, i) { if (i > 0) g.remove() });
+            for (var i = 1; i < half * 2; i++) {
+                var c = lorig.cloneNode(true); c.setAttribute("aria-hidden", "true");
+                $$("img", c).forEach(function (m) { m.alt = "" });
+                lrow.appendChild(c);
+            }
+            lrow.style.animationDuration = Math.round(gw * half / 32) + "s";
+        };
+        lfit();
+        var lt; window.addEventListener("resize", function () { clearTimeout(lt); lt = setTimeout(lfit, 200) });
+    }
+
+    /* ---- the loop: a product box travels each stop of the cycle ---- */
+    var lp = $("#lp");
+    if (lp) {
+        var lbox = $("#lp-box"), lst = $$(".lp__stop", lp), llb = $$(".lp__l", lp), lln = $$(".lp__lines li", lp), lsg = $$(".lp__seg i", lp), lpp = $("#lp-pp");
+        var NS = lst.length, LT = NS * 2500, lt = 0, llast = 0, lrun = false, lpaused = reduce, lvis = false, lraf, lcur = -1;
+        var lease = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 };
+        var lstep = function (a) {
+            lcur = a; lp.setAttribute("data-step", a);
+            [lst, llb, lln, lsg].forEach(function (g) { g.forEach(function (el, i) { el.classList.toggle("on", i === a) }) });
+            llb.forEach(function (b, i) { b.setAttribute("aria-current", i === a ? "step" : "false") });
+        };
+        var ldraw = function () {
+            var q = lt / LT * NS, sg = Math.floor(q) % NS, f = q - Math.floor(q), th = (sg + lease(f)) * 2 * Math.PI / NS;
+            lbox.setAttribute("transform", "translate(" + (200 + 170 * Math.sin(th)).toFixed(2) + " " + (200 - 170 * Math.cos(th)).toFixed(2) + ")");
+            var a = (f < .5 ? sg : sg + 1) % NS; if (a !== lcur) lstep(a);
+        };
+        var lframe = function (ts) { if (!lrun) return; if (llast) lt = (lt + Math.min(ts - llast, 100)) % LT; llast = ts; ldraw(); lraf = requestAnimationFrame(lframe) };
+        var lplay = function () { if (lrun || lpaused || !lvis) return; lrun = true; llast = 0; lraf = requestAnimationFrame(lframe) };
+        var lstop = function () { lrun = false; cancelAnimationFrame(lraf) };
+        var lpset = function (p) {
+            lpaused = p; lpp.setAttribute("aria-pressed", String(p)); lpp.setAttribute("aria-label", p ? "Play animation" : "Pause animation");
+            if (p) lstop(); else lplay();
+        };
+        lpp.addEventListener("click", function () { lpset(!lpaused) });
+        llb.forEach(function (b, i) { b.addEventListener("click", function () { lt = i * LT / NS; lpset(true); ldraw() }) });
+        lpp.setAttribute("aria-pressed", String(lpaused)); if (lpaused) lpp.setAttribute("aria-label", "Play animation");
+        ldraw();
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (es) { lvis = es[0].isIntersecting; if (lvis) lplay(); else lstop() }, { threshold: .35 }).observe(lp);
+        } else { lvis = true; lplay() }
+    }
+
+    /* ---- service details: show or hide the short list under a card ---- */
+    $$(".pd").forEach(function (b) {
+        var t = $("span", b);
+        b.addEventListener("click", function () {
+            var open = b.getAttribute("aria-expanded") !== "true";
+            b.setAttribute("aria-expanded", open ? "true" : "false");
+            t.textContent = open ? "Hide details" : "Show details";
+        });
+    });
+
+    /* ---- at a glance: the big type slides behind the cards ---- */
+    var slides = $$("[data-slide]");
+    var slTick = function (vh) {
+        if (reduce) return;
+        slides.forEach(function (el) {
+            var r = el.parentNode.getBoundingClientRect(), p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+            el.style.transform = "translate3d(" + Math.round(window.innerWidth * .06 - p * Math.max(0, el.scrollWidth - window.innerWidth * .55)) + "px,0,0)";
+        });
+    };
+
+    /* ---- faq: open and close with a gentle height animation ---- */
+    $$(".faq details").forEach(function (dt) {
+        var sm = $("summary", dt);
+        sm.addEventListener("click", function (e) {
+            if (reduce || !dt.animate) return;
+            e.preventDefault();
+            if (dt._a) dt._a.cancel();
+            var open = dt._o === undefined ? !dt.open : !dt._o, from = dt.offsetHeight, to;
+            dt._o = open;
+            if (open) { dt.open = true; dt.style.height = "auto"; to = dt.offsetHeight }
+            else to = sm.offsetHeight + (dt.offsetHeight - dt.clientHeight);
+            dt.style.overflow = "hidden";
+            var a = dt._a = dt.animate({ height: [from + "px", to + "px"] }, { duration: 380, easing: "cubic-bezier(.2,.7,.2,1)" });
+            a.onfinish = a.oncancel = function () { if (dt._a !== a) return; dt._a = null; dt._o = undefined; dt.style.height = dt.style.overflow = ""; if (!open) dt.open = false };
+        });
+    });
+
     /* ---- scroll-driven: progress bar, dock, sliding type, process path ---- */
     var bar = $("#bar"), links = $$(".dock a[data-s]"), secs = links.map(function (a) { return d.getElementById(a.getAttribute("data-s")) });
-    var slides = $$("[data-slide]"), path = $("#path"), pg = path && $(".p1", path), nodes = path ? $$(".pst li", path) : [];
-    var tl = $$(".path__t li"), cards = $$(".sc"), ticking = false;
+    var path = $("#path"), pg = path && $(".p1", path), nodes = path ? $$(".path__t > li .n", path) : [], pts = [], cum = [];
+    var tl = $$(".path__t > li"), ticking = false, hb = $(".hero__box"), ft = $("footer");
     function tick() {
         ticking = false;
         var y = window.scrollY, vh = window.innerHeight, h = de.scrollHeight - vh;
         if (bar) bar.style.transform = "scaleX(" + (h > 0 ? clamp(y / h, 0, 1) : 0) + ")";
-        d.body.classList.toggle("dockon", y > 480);
+        d.body.classList.toggle("dockon", y > (hb ? hb.offsetHeight - 90 : 480));
+        d.body.classList.toggle("dockoff", !!ft && ft.getBoundingClientRect().top < vh - 70);
         hdr();
-        if (!reduce) cards.forEach(function (el, i) {
-            var nx = cards[i + 1]; if (!nx) return;
-            var dist = nx.getBoundingClientRect().top - (88 + (i + 1) * 18), p = clamp(1 - dist / (vh * .6), 0, 1);
-            el.style.transform = "scale(" + (1 - .045 * p).toFixed(4) + ")";
-            el.style.filter = "brightness(" + (1 - .12 * p).toFixed(3) + ")";
-        });
         d.body.classList.toggle("scrolled", y > 40);
 
         var cur = "";
@@ -131,18 +210,56 @@
         links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-s") === cur) });
         if (dcur) dcur.textContent = cur ? $("a[data-s=" + cur + "]", dk).textContent : "Sections";
 
-        if (!reduce) slides.forEach(function (el) {
-            var r = el.parentNode.getBoundingClientRect(), p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-            el.style.transform = "translate3d(" + Math.round(window.innerWidth * .06 - p * Math.max(0, el.scrollWidth - window.innerWidth * .55)) + "px,0,0)";
-        });
+        slTick(vh);
 
-
-        if (path && pg) {
-            var pr = path.getBoundingClientRect(), p2 = clamp((vh * .65 - pr.top) / pr.height, 0, 1);
-            pg.style.strokeDashoffset = (1 - p2).toFixed(4);
-            nodes.forEach(function (li, i) { var on = li.getBoundingClientRect().top < vh * .65; li.classList.toggle("on", on); if (tl[i]) tl[i].classList.toggle("on", on) });
+        if (path && pg && pts.length) {
+            var pr = path.getBoundingClientRect(), ry = vh * .65 - pr.top, k = 0;
+            while (k < pts.length - 2 && ry > pts[k + 1][1]) k++;
+            var sy = pts[k + 1][1] - pts[k][1], t = ry <= pts[0][1] ? 0 : clamp((ry - pts[k][1]) / (sy || 1), 0, 1);
+            var tot = cum[cum.length - 1] || 1, p2 = ry <= pts[0][1] ? 0 : (cum[k] + t * (cum[k + 1] - cum[k])) / tot;
+            pg.style.strokeDashoffset = (1 - clamp(p2, 0, 1)).toFixed(4);
+            nodes.forEach(function (n) { var li = n.parentNode, on = n.getBoundingClientRect().top + n.offsetHeight / 2 < vh * .65; li.classList.toggle("on", on) });
         }
     }
+    /* ---- services path: draw the snake through the real node positions, so it survives expanding cards and any width ---- */
+    function build() {
+        if (!path || !nodes.length) return;
+        var pr = path.getBoundingClientRect(), dd = "";
+        pts = nodes.map(function (n) { var r = n.getBoundingClientRect(); return [r.left + r.width / 2 - pr.left, r.top + r.height / 2 - pr.top] });
+        cum = [0];
+        pts.forEach(function (q, i) {
+            if (!i) { dd = "M" + q[0].toFixed(1) + " " + q[1].toFixed(1); return }
+            var a = pts[i - 1], m = ((a[1] + q[1]) / 2).toFixed(1);
+            dd += " C" + a[0].toFixed(1) + " " + m + " " + q[0].toFixed(1) + " " + m + " " + q[0].toFixed(1) + " " + q[1].toFixed(1);
+            cum.push(cum[i - 1] + Math.hypot(q[0] - a[0], q[1] - a[1]));
+        });
+        var sv = $(".path__svg", path);
+        sv.setAttribute("viewBox", "0 0 " + pr.width.toFixed(1) + " " + pr.height.toFixed(1));
+        $$("path", sv).forEach(function (el) { el.setAttribute("d", dd) });
+        req();
+    }
+    if (path) {
+        if (window.ResizeObserver) new ResizeObserver(build).observe(path); else window.addEventListener("resize", build);
+        if (d.fonts && d.fonts.ready) d.fonts.ready.then(build);
+        build();
+    }
+
+    /* ---- logos: two rows, opposite directions, cloned to always overfill the screen so the loop never shows a gap ---- */
+    var lrows = $$(".lrow");
+    function fillLogos() {
+        lrows.forEach(function (row) {
+            var g = $(".lgrp", row); if (!g) return;
+            $$(".lgrp[data-c]", row).forEach(function (c) { c.remove() });
+            var gw = g.offsetWidth; if (!gw) return;
+            var n = Math.ceil(window.innerWidth / gw) + 1;
+            for (var i = 1; i < n; i++) { var c = g.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.setAttribute("data-c", ""); $$("img", c).forEach(function (im) { im.alt = ""; im.loading = "eager" }); row.appendChild(c) }
+            row.style.setProperty("--n", n);
+            row.style.setProperty("--dur", (gw / 45).toFixed(1) + "s");
+        });
+    }
+    var lt; fillLogos();
+    window.addEventListener("resize", function () { clearTimeout(lt); lt = setTimeout(fillLogos, 200) });
+
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(tick) } }
     window.addEventListener("scroll", req, { passive: true });
     window.addEventListener("resize", req);
@@ -165,30 +282,6 @@
     var up = $("#up");
     if (up) up.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }) });
 
-    /* ---- problem grid: flips from "You" to "Us" ---- */
-    var mx = $("#mx");
-    if (mx) {
-        var cells = $$(".mx__grid i", mx), num = $("[data-n]", mx), touched = false, anim;
-        cells.forEach(function (c, i) { c.style.setProperty("--d", ((Math.floor(i / 4) + i % 4) * .03).toFixed(3) + "s") });
-        var setNum = function (to) {
-            cancelAnimationFrame(anim);
-            var from = parseInt(num.textContent, 10), t0 = performance.now();
-            (function step(t) { var p = clamp((t - t0) / 550, 0, 1); num.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) anim = requestAnimationFrame(step) })(t0);
-        };
-        var setState = function (s) {
-            mx.setAttribute("data-state", s);
-            $$(".mx__tog button", mx).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-s") === s)) });
-            if (reduce) num.textContent = s === "own" ? 32 : 0; else setNum(s === "own" ? 32 : 0);
-        };
-        $$(".mx__tog button", mx).forEach(function (b) { b.addEventListener("click", function () { touched = true; setState(b.getAttribute("data-s")) }) });
-        if ("IntersectionObserver" in window && !reduce) {
-            var mo = new IntersectionObserver(function (es) {
-                if (es[0].isIntersecting) { mo.disconnect(); setTimeout(function () { if (!touched) setState("us") }, 900) }
-            }, { threshold: .4 });
-            mo.observe(mx);
-        }
-    }
-
     /* ---- copy email ---- */
     $$("[data-copy]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -202,9 +295,10 @@
     var vs = $("#vs");
     if (vs) {
         var tr = $(".vo", vs), pv = $("[data-dir=prev]", vs), nx = $("[data-dir=next]", vs), vb = $(".vs__bar i", vs), vc = $(".vs__ctl", vs), vt;
+        var many = $$(".vq", tr).length > 3;
         var span = function () { return tr.scrollWidth - tr.clientWidth };
         var upd = function () {
-            vc.hidden = span() < 4;
+            vc.hidden = !many || span() < 4;
             vb.style.width = (tr.clientWidth / tr.scrollWidth * 100) + "%";
             vb.style.left = (tr.scrollLeft / tr.scrollWidth * 100) + "%";
             pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft > span() - 4;
@@ -215,7 +309,7 @@
             tr.scrollTo({ left: t, behavior: reduce ? "auto" : "smooth" });
         };
         var stop = function () { clearInterval(vt) };
-        var play = function () { stop(); if (!reduce) vt = setInterval(function () { if (span() > 4) go(1) }, 5500) };
+        var play = function () { stop(); if (!reduce && many) vt = setInterval(function () { if (span() > 4) go(1) }, 5500) };
         pv.addEventListener("click", function () { go(-1); play() });
         nx.addEventListener("click", function () { go(1); play() });
         tr.addEventListener("scroll", upd, { passive: true });
@@ -225,23 +319,30 @@
         upd(); play();
     }
 
-    /* ---- Calendly ---- */
-    var CP = window.CP || {}, mount = $("#calendly-mount");
-    if (mount && CP.calendly) {
+    /* ---- Calendly: Calendly's own script builds the widget from data-url; we only add the loading state and a fallback link ---- */
+    var CP = window.CP || {}, mount = $("#calendly-mount"), calUrl = mount && (mount.getAttribute("data-url") || CP.calendly);
+    if (mount && calUrl) {
+        var cal = $("#cal"), done = false;
+        if (cal) cal.classList.add("busy");
+        var shown = function () { done = true; if (cal) { cal.classList.remove("busy"); cal.classList.add("live") } };
+        var failed = function () {
+            if (done) return; done = true;
+            if (!cal) return;
+            cal.classList.remove("busy");
+            var ph = $(".cal-ph", cal);
+            if (ph) ph.innerHTML = '<b>Book a 30-minute call</b><span><a class="ul" href="' + calUrl + '" target="_blank" rel="noopener">Open the booking page</a> or email <a class="ul" href="mailto:sales@colorpanther.com">sales@colorpanther.com</a>.</span>';
+        };
+        var watch = function () { var fr = $("iframe", mount); if (fr) { fr.addEventListener("load", shown); setTimeout(shown, 4000); return true } };
+        if (window.MutationObserver) { var mo2 = new MutationObserver(function () { if (watch()) mo2.disconnect() }); mo2.observe(mount, { childList: true, subtree: true }) }
         var s = d.createElement("script");
         s.src = "https://assets.calendly.com/assets/external/widget.js"; s.async = true;
-        var cal = $("#cal");
-        if (cal) cal.classList.add("busy");
-        var shown = function () { if (cal) { cal.classList.remove("busy"); cal.classList.add("live") } };
-        s.onerror = shown;
+        s.onerror = failed;
         s.onload = function () {
-            if (!window.Calendly) return shown();
-            window.Calendly.initInlineWidget({ url: CP.calendly + (CP.calendly.indexOf("?") > -1 ? "&" : "?") + "hide_gdpr_banner=1", parentElement: mount });
-            var watch = function () { var fr = $("iframe", mount); if (fr) { fr.addEventListener("load", shown); return true } };
-            if (!watch() && window.MutationObserver) { var mo2 = new MutationObserver(function () { if (watch()) mo2.disconnect() }); mo2.observe(mount, { childList: true, subtree: true }) }
-            setTimeout(shown, 9000);
+            if (!window.Calendly) return failed();
+            if (!$("iframe", mount)) window.Calendly.initInlineWidget({ url: calUrl, parentElement: mount });
         };
         d.head.appendChild(s);
+        setTimeout(function () { if (!$("iframe", mount)) failed() }, 8000);
     }
 
     /* ---- contact form ---- */
