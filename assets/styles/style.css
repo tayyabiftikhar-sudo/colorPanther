@@ -414,17 +414,9 @@ body.dockon .nl a.nl__s {
     display: block
 }
 
-.menu {
-    display: none
-}
-
+.menu,
 .mp {
-    padding: 0 var(--pad) 16px;
     display: none
-}
-
-.mp.open {
-    display: block
 }
 
 .mp a {
@@ -432,6 +424,66 @@ body.dockon .nl a.nl__s {
     border-bottom: 1px solid var(--line);
     padding: 14px 0;
     display: block
+}
+
+@media (max-width:1000px) {
+    .mp {
+        visibility: hidden;
+        padding: 0 var(--pad);
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .5s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s;
+        display: grid
+    }
+
+    .mp.open {
+        visibility: visible;
+        grid-template-rows: 1fr;
+        transition: grid-template-rows .5s cubic-bezier(.2, .7, .2, 1), visibility
+    }
+
+    .mp__in {
+        min-height: 0;
+        overflow: hidden
+    }
+
+    .mp__in>:last-child {
+        margin-bottom: 16px
+    }
+
+    .mp a {
+        opacity: 0;
+        transition: opacity .25s, transform .35s cubic-bezier(.2, .7, .2, 1);
+        transform: translateY(-8px)
+    }
+
+    .mp.open a {
+        opacity: 1;
+        transform: none
+    }
+
+    .mp.open a:nth-child(2) {
+        transition-delay: 50ms
+    }
+
+    .mp.open a:nth-child(3) {
+        transition-delay: .1s
+    }
+
+    .mp.open a:nth-child(4) {
+        transition-delay: .15s
+    }
+
+    .mp.open a:nth-child(5) {
+        transition-delay: .2s
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .mp,
+    .mp a {
+        transition: none !important
+    }
 }
 
 .home header {
