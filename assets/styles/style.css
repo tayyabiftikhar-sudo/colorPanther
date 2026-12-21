@@ -2973,3 +2973,61 @@ body.dockoff .up {
 .hmk li:nth-child(4) img {
     filter: brightness(0)invert()
 }
+/* contact form: send button and message animation */
+#send { position: relative }
+
+#send[data-state] { opacity: 1; color: transparent }
+
+#send[data-state=loading]:after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 9px);
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--bg);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: send-spin .7s linear infinite
+}
+
+#send[data-state=success] {
+    background: #1f7a4d;
+    border-color: #1f7a4d;
+    filter: none;
+    cursor: default;
+    animation: send-pop .45s var(--ease)
+}
+
+#send[data-state=success]:after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 11px);
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 18px;
+    border: solid #fff;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+    animation: send-tick .45s .15s var(--ease) both
+}
+
+.stat.ok,
+.stat.err { animation: tsin .5s .15s var(--ease) both }
+
+@keyframes send-spin { to { transform: rotate(360deg) } }
+
+@keyframes send-pop { 40% { transform: scale(1.06) } }
+
+@keyframes send-tick {
+    0% { opacity: 0; clip-path: inset(0 100% 100% 0) }
+    50% { opacity: 1; clip-path: inset(0 0 40% 0) }
+    100% { clip-path: inset(0) }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    #send[data-state],
+    #send[data-state]:after,
+    .stat.ok,
+    .stat.err { animation: none }
+}
